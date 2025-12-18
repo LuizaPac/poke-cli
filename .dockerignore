@@ -1,0 +1,17 @@
+# Ignora executável compilado localmente
+pokegame
+
+# Ignora arquivos de cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignora arquivos do Git
+.git/
+.gitignore
+
+# Ignora arquivos temporários
+*.o
+*.so
+*.a
