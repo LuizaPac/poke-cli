@@ -18,9 +18,9 @@
 Garantir que o ambiente Docker + pybind11 + comunicação C++/Python está funcionando perfeitamente.
 
 ### 📦 Tarefa 0.1: Validar Docker + pybind11
-- [x] ~~Testar Dockerfile existente~~
-- [x] ~~Validar compilação com Makefile~~
-- [x] ~~Confirmar comunicação básica C++ ↔ Python~~
+- [x] Testar Dockerfile existente
+- [x] ~~Validar compilação com Makefile
+- [x] Confirmar comunicação básica C++ ↔ Python
 
 **Entregável:** Container rodando, imprimindo resultado de `soma(2,3)` e `next_event()`
 

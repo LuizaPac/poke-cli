@@ -1584,4 +1584,112 @@ int main() {
             
             case NOVO_JOGO:
                 save_atual = novo_jogo(engine);
-                estado =
+                estado =EXPLORACAO;
+                break;
+            
+            case EXPLORACAO:
+                estado = loop_exploracao(engine, save_atual);
+                break;
+            
+            case BATALHA:
+                estado = loop_batalha(engine, save_atual);
+                break;
+            
+            case BASE:
+                estado = loop_base(engine, save_atual);
+                break;
+            
+            // ... outros estados
+        }
+    }
+    
+    return 0;
+}
+
+// Sem uso de system()!
+void limpar_tela() {
+    // Usar sequências ANSI ou bibliotecas específicas
+    std::cout << "\033[2J\033[1;1H";
+}
+
+void aguardar_entrada() {
+    std::cout << "\nPressione ENTER para continuar...";
+    std::cin.ignore();
+    std::cin.get();
+}
+```
+
+---
+
+## 🎨 Considerações de Interface
+
+### 📺 Layout de Tela
+
+```
+BATALHA:
+╔════════════════════════════════════════════════╗
+║  Andar 5 - Batalha #2                          ║
+╠════════════════════════════════════════════════╣
+║                                                ║
+║   INIMIGO: Charmeleon  Nv. 18                  ║
+║   HP: ████████████░░░░░  120/150               ║
+║                                                ║
+║   ═══════════════════════════════════          ║
+║                                                ║
+║   SEU: Squirtle  Nv. 15                        ║
+║   HP: ██████████████░░  85/100                 ║
+║   XP: ████████░░░░░░  450/600                  ║
+║                                                ║
+╠════════════════════════════════════════════════╣
+║  O que fazer?                                  ║
+║  1. ⚔️  Atacar                                 ║
+║  2. 🎒 Usar Item                               ║
+║  3. 🏃 Fugir                                   ║
+╚════════════════════════════════════════════════╝
+
+
+BASE:
+╔════════════════════════════════════════════════╗
+║  🏠 Área de Descanso - Andar 5 Completo        ║
+╠════════════════════════════════════════════════╣
+║  💰 Dinheiro: $1,250                           ║
+║  🎒 Itens: 8/20                                ║
+║                                                ║
+║  Seu Pokémon:                                  ║
+║  Squirtle Nv.15  HP: 85/100  [████████░░]     ║
+╠════════════════════════════════════════════════╣
+║  1. 🛒 Vendedor                                ║
+║  2. 😴 Descansar                               ║
+║  3. 🎒 Ver Bolsa                               ║
+║  4. 📊 Status do Pokémon                       ║
+║  5. ➡️  Continuar Jornada                     ║
+╚════════════════════════════════════════════════╝
+```
+
+### 🎭 Animações de Texto
+
+```cpp
+void exibir_texto_gradual(const std::string& texto, int delay_ms = 30) {
+    for (char c : texto) {
+        std::cout << c << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(delay_ms));
+    }
+    std::cout << std::endl;
+}
+
+void exibir_barra_progresso(int atual, int maximo, int largura = 20) {
+    float percentual = static_cast<float>(atual) / maximo;
+    int preenchido = static_cast<int>(percentual * largura);
+    
+    std::cout << "[";
+    for (int i = 0; i < largura; ++i) {
+        if (i < preenchido) std::cout << "█";
+        else std::cout << "░";
+    }
+    std::cout << "] " << atual << "/" << maximo;
+}
+```
+
+---
+
+Fim do documento! 🎮✨</parameter>

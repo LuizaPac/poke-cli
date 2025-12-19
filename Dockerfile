@@ -1,6 +1,6 @@
 FROM ubuntu:22.04
 
-# Evita prompts interativos durante instalação
+# Evita prompts interativos
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Instala dependências
@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y \
     python3-dev \
     python3-pip \
     libpython3-dev \
+    sqlite3 \
+    libsqlite3-dev \
     wget \
     git \
     && rm -rf /var/lib/apt/lists/*
@@ -18,13 +20,19 @@ RUN apt-get update && apt-get install -y \
 # Instala pybind11
 RUN pip3 install pybind11
 
-# Cria diretório de trabalho
+# Cria diretórios de trabalho
 WORKDIR /app
 
-# Copia os arquivos do projeto
+# Copia estrutura do projeto
 COPY . .
 
-# Compila o projeto usando o Makefile
+# Cria diretório para banco de dados se não existir
+RUN mkdir -p /app/db
+
+# Inicializa o banco de dados
+RUN sqlite3 /app/db/pokegame.db < /app/sql/schema.sql || true
+
+# Compila o projeto
 RUN make
 
 # Comando padrão: executar o programa
